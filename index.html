@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Job Application Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #acb6e5);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form, #result {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            width: 500px;
+            margin: 20px auto;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 15px;
+            color: #555;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input[type="submit"] {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            margin-top: 20px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+        #result {
+            display: none;
+        }
+
+        #result h2 {
+            text-align: center;
+            color: #4CAF50;
+        }
+
+        #result p {
+            font-size: 16px;
+            padding: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #result p span {
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Optional: Hover highlight for all result rows */
+        #result p:hover {
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Job Application Form</h1>
+
+    <form id="jobForm">
+        <label>Full Name:</label>
+        <input type="text" id="fullname" placeholder="Enter your full name" required>
+
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label>Phone Number:</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+        <label>Position Applied For:</label>
+        <select id="position">
+            <option>Software Developer</option>
+            <option>Web Designer</option>
+            <option>Data Analyst</option>
+            <option>Intern</option>
+        </select>
+
+        <label>Why should we hire you?</label>
+        <textarea id="reason" rows="4" placeholder="Write your reason here"></textarea>
+
+        <input type="submit" value="Submit Application">
+    </form>
+
+    <div id="result">
+        <h2>Submitted Details</h2>
+        <p><span>Full Name:</span> <span id="showName"></span></p>
+        <p><span>Email:</span> <span id="showEmail"></span></p>
+        <p><span>Phone:</span> <span id="showPhone"></span></p>
+        <p><span>Position:</span> <span id="showPosition"></span></p>
+        <p><span>Why Hire:</span> <span id="showReason"></span></p>
+    </div>
+
+    <script>
+        const form = document.getElementById('jobForm');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault(); // Stop page from reloading
+
+            // Get values from form
+            const name = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const position = document.getElementById('position').value;
+            const reason = document.getElementById('reason').value;
+
+            // Show values on result div
+            document.getElementById('showName').textContent = name;
+            document.getElementById('showEmail').textContent = email;
+            document.getElementById('showPhone').textContent = phone;
+            document.getElementById('showPosition').textContent = position;
+            document.getElementById('showReason').textContent = reason;
+
+            // Hide form, show result
+            form.style.display = 'none';
+            document.getElementById('result').style.display = 'block';
+        });
+    </script>
+
+</body>
+</html>
